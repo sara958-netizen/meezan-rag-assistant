@@ -18,116 +18,41 @@ st.markdown("""
 <style>
     @import url('https://googleapis.com');
 
-    html, body, [class*="css"], .stApp {
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        background-color: #FFFFFF !important;
-        color: #1E1B4B !important;
-    }
-
-    /* Force dark readable text on all Streamlit labels, markdown, inputs */
-    p, span, label, div, h1, h2, h3, h4, li, .stMarkdown, .stCaption {
-        color: #1E1B4B;
-    }
-
-    section[data-testid="stSidebar"] {
-        background: linear-gradient(180deg, #F5F3FF 0%, #EDE9FE 100%) !important;
-        border-right: 1px solid #DDD6FE;
+    html, body, [class*="css"] {
+        font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
     .hero-banner {
-        background: linear-gradient(120deg, #4C1D95 0%, #6D28D9 55%, #7C3AED 100%);
-        padding: 1.8rem 2.2rem;
-        border-radius: 18px;
-        box-shadow: 0 10px 25px -5px rgba(109, 40, 217, 0.25);
-        margin-bottom: 1.5rem;
+        background: linear-gradient(120deg, #4C1D95 0%, #6D28D9 60%, #7C3AED 100%);
+        padding: 1.8rem 2rem;
+        border-radius: 16px;
+        margin-bottom: 1.4rem;
+        box-shadow: 0 8px 20px rgba(109, 40, 217, 0.22);
     }
     .hero-banner h1 {
         color: #FFFFFF !important;
-        font-weight: 800 !important;
-        font-size: 1.95rem !important;
-        margin: 0 !important;
-        letter-spacing: -0.02em;
+        font-weight: 800;
+        font-size: 1.9rem;
+        margin: 0;
     }
     .hero-banner p {
         color: #EDE9FE !important;
-        font-size: 0.98rem !important;
-        margin: 0.45rem 0 0 0 !important;
+        font-size: 0.98rem;
+        margin: 0.4rem 0 0 0;
     }
-    .badge-row {
-        margin-top: 0.9rem;
+    .pill-row {
+        margin-top: 0.85rem;
         display: flex;
         flex-wrap: wrap;
         gap: 8px;
     }
-    .pill-badge {
-        background: rgba(255, 255, 255, 0.16);
+    .pill {
+        background: rgba(255, 255, 255, 0.18);
         color: #FFFFFF !important;
-        border: 1px solid rgba(255, 255, 255, 0.28);
         padding: 4px 12px;
         border-radius: 999px;
         font-size: 0.78rem;
         font-weight: 600;
-    }
-
-    .stButton > button {
-        background: linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%) !important;
-        color: #FFFFFF !important;
-        border: none !important;
-        border-radius: 10px !important;
-        padding: 0.55rem 1rem !important;
-        font-weight: 600 !important;
-        box-shadow: 0 4px 12px rgba(109, 40, 217, 0.2);
-        transition: all 0.2s ease;
-    }
-    .stButton > button:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 6px 16px rgba(109, 40, 217, 0.32);
-    }
-    .stButton > button p {
-        color: #FFFFFF !important;
-    }
-
-    div[data-testid="stMetric"] {
-        background-color: #FAF5FF !important;
-        border: 1px solid #DDD6FE !important;
-        border-left: 4px solid #6D28D9 !important;
-        padding: 14px 18px !important;
-        border-radius: 12px !important;
-    }
-    div[data-testid="stMetricLabel"] p {
-        color: #5B21B6 !important;
-        font-weight: 600 !important;
-    }
-    div[data-testid="stMetricValue"] div {
-        color: #1E1B4B !important;
-        font-weight: 800 !important;
-    }
-
-    .stTabs [data-baseweb="tab-list"] {
-        gap: 8px;
-        background-color: #F5F3FF;
-        padding: 6px;
-        border-radius: 12px;
-    }
-    .stTabs [data-baseweb="tab"] {
-        border-radius: 8px;
-        padding: 8px 18px;
-        font-weight: 600;
-        color: #4C1D95 !important;
-    }
-    .stTabs [aria-selected="true"] {
-        background-color: #6D28D9 !important;
-    }
-    .stTabs [aria-selected="true"] p {
-        color: #FFFFFF !important;
-    }
-
-    div[data-testid="stChatMessage"] {
-        background-color: #FAF5FF !important;
-        border: 1px solid #E9D5FF !important;
-        border-radius: 14px !important;
-        padding: 1rem !important;
-        margin-bottom: 0.8rem !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -275,23 +200,23 @@ st.markdown("""
 <div class="hero-banner">
     <h1>💜 Meezan Enterprise AI Knowledge Hub</h1>
     <p>Next-Generation Policy Search & Grounded Q&A Assistant</p>
-    <div class="badge-row">
-        <span class="pill-badge">⚡ Hybrid Semantic + Keyword</span>
-        <span class="pill-badge">🎯 Cross-Encoder Re-Ranking</span>
-        <span class="pill-badge">🏷️ Department Metadata Filter</span>
-        <span class="pill-badge">🛡️ Strictly Grounded Groq LLM</span>
+    <div class="pill-row">
+        <span class="pill">⚡ Hybrid Search</span>
+        <span class="pill">🎯 Cross-Encoder Re-Ranking</span>
+        <span class="pill">🏷️ Department Filter</span>
+        <span class="pill">🛡️ Grounded Groq AI</span>
     </div>
 </div>
 """, unsafe_allow_html=True)
 
 with st.sidebar:
-    st.markdown("### 💜 Quick Start")
-    if st.button("⚡ Load Meezan Demo Policies", use_container_width=True):
+    st.subheader("💜 Quick Start")
+    if st.button("⚡ Load Meezan Demo Policies", type="primary", use_container_width=True):
         st.session_state.extra_files = DEMO_POLICIES
         st.rerun()
 
     st.divider()
-    st.markdown("### 🎛️ Retrieval Controls")
+    st.subheader("🎛️ Retrieval Controls")
     model_choice = st.selectbox("Groq LLM Model", ["openai/gpt-oss-120b", "openai/gpt-oss-20b"])
     top_k = st.slider("Top Context Chunks", 1, 6, 3)
     sem_w = st.slider("Semantic vs Keyword Balance", 0.0, 1.0, 0.7, 0.1)
@@ -319,7 +244,7 @@ with tab_docs:
     with col2:
         st.subheader("Import from Google Drive")
         gdrive_url = st.text_input("Public Google Drive File or Folder Link")
-        if st.button("Fetch Drive Files"):
+        if st.button("Fetch Drive Files", type="primary"):
             if gdrive_url.strip():
                 with st.spinner("Downloading from Google Drive..."):
                     try:
